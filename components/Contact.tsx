@@ -29,7 +29,7 @@ const Contact: React.FC = () => {
     setErrorMessage('');
 
     try {
-      window.location.href = `mailto:${PERSONAL_INFO.email}?subject=Portfolio Contact from ${formData.name}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.email)}`;
+      window.location.href = `mailto:${PERSONAL_INFO.email}?subject=Portfolio Contact from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.email)}`;
       setSubmitStatus('success');
       alert('Opening your email client...');
       
@@ -56,8 +56,7 @@ const Contact: React.FC = () => {
         <div>
           <h3 className="text-2xl md:text-3xl font-bold mb-5 leading-tight font-display">Let's build something intelligent.</h3>
           <p className="text-gray-300 text-base md:text-lg mb-8 leading-7">
-            I'm currently available for freelance projects or full-time opportunities.
-            If you need expertise in NLP, Computer Vision, or MLOps, let's connect.
+            I'm open to full-time opportunities in AI product management, GenAI, AI/ML and Python backend engineering. Let's connect.
           </p>
 
           <div className="space-y-5">

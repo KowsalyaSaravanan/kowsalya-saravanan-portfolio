@@ -92,11 +92,11 @@ const TerminalAbout: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-blue-400">2</span>
-                  <span className="text-gray-400">Available for remote collaborations</span>
+                  <span className="text-gray-400">Open to full-time opportunities</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-purple-400">3</span>
-                  <span className="text-gray-400">Working across Europe 🌍 and worldwide 🌎</span>
+                  <span className="text-gray-400">Open to relocation and eligible remote roles</span>
                 </div>
               </div>
             </div>

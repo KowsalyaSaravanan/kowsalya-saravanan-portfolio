@@ -113,9 +113,9 @@ const TerminalHero: React.FC = () => {
                 <span className="text-gray-300">cat about.txt</span>
               </div>
               <div className="text-gray-500 pl-4">
-                <p>→ AI & ML Engineer specializing in NLP, Computer Vision, and MLOps</p>
-                <p>→ Building intelligent solutions that solve real-world problems</p>
-                <p>→ 6 applications delivered, 4 currently live in production</p>
+                <p>→ AI engineer growing into AI product management</p>
+                <p>→ GenAI, computer vision and Python backend development</p>
+                <p>→ 2.5+ years of experience; IITM Pravartak FDAI-PM program in progress</p>
               </div>
             </div>
           </motion.div>

@@ -8,10 +8,11 @@ const getIcon = (category: string) => {
   if (!category) return <Cpu size={24} />;
   
   switch (category.toLowerCase()) {
+    case 'product & delivery': return <Sparkles className="text-accent" size={24} />;
     case 'machine learning': return <Cpu className="text-accent" size={24} />;
-    case 'computer vision': return <Eye className="text-primary" size={24} />;
-    case 'genai / nlp': return <MessageSquare className="text-secondary" size={24} />;
-    case 'mlops, cloud & qa': return <Server className="text-emerald-400" size={24} />;
+    case 'computer vision & deployment': return <Eye className="text-primary" size={24} />;
+    case 'generative ai': return <MessageSquare className="text-secondary" size={24} />;
+    case 'backend & data': return <Server className="text-emerald-400" size={24} />;
     default: return <Cpu size={24} />;
   }
 };
@@ -20,7 +21,7 @@ const Skills: React.FC = () => {
   const skills = SKILLS;
 
   return (
-    <Section id="skills" title="Technical Arsenal">
+    <Section id="skills" title="Product & Technical Skills">
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
         {skills.map((category, idx) => (
           <motion.div 

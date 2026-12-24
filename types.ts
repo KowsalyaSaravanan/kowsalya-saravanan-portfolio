@@ -7,6 +7,11 @@ export interface Project {
   live?: boolean;
   url?: string;
   github?: string;
+  caseStudy?: string;
+  status?: string;
+  problem?: string;
+  approach?: string;
+  evidence?: string;
 }
 
 export interface Experience {

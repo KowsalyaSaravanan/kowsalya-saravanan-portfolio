@@ -24,8 +24,7 @@ const About: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-8 text-white leading-tight font-display max-w-4xl mx-auto"
-            dangerouslySetInnerHTML={{ __html: about.heading.replace('Intelligent Solutions', '<span class="bg-gradient-to-r from-accent to-secondary bg-clip-text text-transparent">Intelligent Solutions</span>') }}
-          />
+            >{about.heading}</motion.h3>
           
           <div className="space-y-5 text-base md:text-lg text-slate-300 max-w-4xl mx-auto">
             <motion.p 

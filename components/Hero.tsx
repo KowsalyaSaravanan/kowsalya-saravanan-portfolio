@@ -52,7 +52,7 @@ const Hero: React.FC = () => {
             whileHover={{ scale: 1.02 }}
             className="inline-block bg-gradient-to-r from-accent via-primary to-secondary bg-clip-text text-transparent cursor-pointer relative group mt-2"
           >
-            AI, ML & Backend Engineer
+            AI Product Management + Engineering
             <motion.div
               className="absolute -inset-2 bg-accent/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity"
             />
@@ -102,14 +102,13 @@ const Hero: React.FC = () => {
           </motion.a>
           
           <motion.a
-            href="/Kowsalya_Saravanan_AI_ML.pdf"
-            download="Kowsalya_Saravanan_AI_ML.pdf"
+            href={`mailto:${personal.email}?subject=Resume%20request`}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="flex items-center justify-center gap-2.5 px-5 py-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold rounded-lg backdrop-blur-xl transition-all w-full sm:w-auto"
           >
             <Download size={18} />
-            <span className="text-sm md:text-base">Download Resume</span>
+            <span className="text-sm md:text-base">Request Resume</span>
           </motion.a>
         </motion.div>
       </motion.div>

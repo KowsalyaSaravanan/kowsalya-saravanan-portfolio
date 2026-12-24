@@ -11,6 +11,7 @@ interface ProjectsProps {
 
 const filters = [
   { label: 'All', value: 'all' },
+  { label: 'Product case studies', value: 'Product case study' },
   { label: 'EdTech', value: 'EdTech' },
   { label: 'FinTech', value: 'FinTech' },
 ];
@@ -34,10 +35,10 @@ const ProjectCard = ({ project, onClick }: { project: any; onClick: () => void }
           <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10">
             <Sparkles className="text-accent" size={22} />
           </div>
-          {project.live && (
+          {project.status && (
             <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-              Live
+              {project.status}
             </span>
           )}
         </div>
@@ -108,9 +109,9 @@ const ProjectDetail = ({ project, onClose }: { project: any; onClose: () => void
             <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-primary">
               <Sparkles size={24} className="text-white" />
             </div>
-            {project.live && (
+            {project.status && (
               <span className="rounded-md border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-emerald-300">
-                Live Project
+                {project.status}
               </span>
             )}
           </div>
@@ -122,6 +123,12 @@ const ProjectDetail = ({ project, onClose }: { project: any; onClose: () => void
             {project.description}
           </p>
 
+          {[['Problem', project.problem], ['What I did / proposed', project.approach], ['Evidence & limitations', project.evidence]].map(([label, value]) => value && (
+            <section key={label} className="mb-5">
+              <h3 className="mb-2 text-lg font-bold text-white">{label}</h3>
+              <p className="text-sm leading-7 text-slate-300">{value}</p>
+            </section>
+          ))}
           <h3 className="mb-4 flex items-center gap-3 text-lg font-bold text-white">
             <span className="h-6 w-1 rounded-full bg-gradient-to-b from-accent to-secondary" />
             Technology Stack
@@ -147,6 +154,11 @@ const ProjectDetail = ({ project, onClose }: { project: any; onClose: () => void
               >
                 <ExternalLink size={18} />
                 Launch Project
+              </a>
+            )}
+            {project.caseStudy && (
+              <a href={project.caseStudy} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold text-white">
+                <ExternalLink size={18} /> Read Case Study
               </a>
             )}
             {project.github && (
@@ -179,7 +191,7 @@ const Projects: React.FC<ProjectsProps> = ({ data }) => {
 
   return (
     <>
-      <Section id="projects" title="Featured Projects">
+      <Section id="projects" title="Projects & Product Case Studies">
         <div className="mb-8 flex flex-wrap gap-2 rounded-lg border border-white/10 bg-white/5 p-2 backdrop-blur-sm">
           {filters.map((filter) => (
             <button

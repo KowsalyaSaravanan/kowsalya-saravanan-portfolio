@@ -1,6 +1,6 @@
 # Kowsalya Saravanan Portfolio
 
-Professional portfolio for Kowsalya Saravanan, focused on AI, ML, backend engineering, scalable microservices, LLM orchestration, and production-ready systems.
+Professional portfolio for Kowsalya Saravanan, focused on AI product management, GenAI, AI/ML, computer vision and Python backend engineering.
 
 ## Live Demo
 
@@ -13,11 +13,11 @@ Professional portfolio for Kowsalya Saravanan, focused on AI, ML, backend engine
 ## Highlights
 
 - Clean, responsive React portfolio
-- Professional AI, ML, and backend engineering positioning
+- AI product and engineering positioning, with independent product case studies
 - Polished project, skills, experience, and contact sections
 - Vercel production deployment
-- Resume download included at `/Kowsalya_Saravanan_AI_ML.pdf`
-- Static content source, no backend API required
+- Resume available on request; no newer private résumé is published
+- Content lives in `constants.ts`; project details are typed in `types.ts`. No backend API required.
 
 ## Tech Stack
 
