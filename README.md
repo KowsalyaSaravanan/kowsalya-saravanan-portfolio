@@ -17,7 +17,8 @@ Professional portfolio for Kowsalya Saravanan, focused on AI product management,
 - Polished project, skills, experience, and contact sections
 - Vercel production deployment
 - Resume available on request; no newer private résumé is published
-- Content lives in `constants.ts`; project details are typed in `types.ts`. No backend API required.
+- The deployed page is the Arena portfolio export: `index.html` loads `public/arena.js` and `public/arena.css`; fonts are self-hosted in `public/external/`.
+- The earlier editable React implementation remains in `App.tsx` and `constants.ts`; it is not the active entry point. No backend API is required for the deployed page.
 
 ## Tech Stack
 
