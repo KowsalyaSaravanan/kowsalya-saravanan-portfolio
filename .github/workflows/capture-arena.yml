@@ -131,6 +131,22 @@ jobs:
               assetMap.set(url, { local: '/' + local, contentType, resourceType, source: url });
               assets.push({ url, local, contentType, resourceType, status: response.status() });
             }
+            for (const asset of [...assets]) {
+              if (!asset.contentType.includes('text/css')) continue;
+              const css = fs.readFileSync(path.join(output, asset.local), 'utf8');
+              const fontUrls = [...new Set([...css.matchAll(/url\((['"]?)(https:\/\/fonts\.gstatic\.com\/[^)'"\s]+)\1\)/g)].map(match => match[2]))];
+              for (const url of fontUrls) {
+                if (assetMap.has(url)) continue;
+                const response = await context.request.get(url);
+                if (!response.ok()) throw new Error(`Font failed: ${url}: ${response.status()}`);
+                const type = response.headers()['content-type'] || 'font/woff2';
+                const hash = crypto.createHash('sha256').update(url).digest('hex').slice(0, 16);
+                const local = `external/${new URL(url).hostname.replace(/[^a-z0-9.-]/gi, '_')}-${hash}${extensionFor(url, type)}`;
+                save(local, await response.body());
+                assetMap.set(url, { local: '/' + local, contentType: type, resourceType: 'font', source: url });
+                assets.push({ url, local, contentType: type, resourceType: 'font', status: response.status() });
+              }
+            }
             if (!fs.existsSync(path.join(output, 'index.html'))) save('index.html', rendered);
             for (const asset of assets) {
               const file = path.join(output, asset.local);
