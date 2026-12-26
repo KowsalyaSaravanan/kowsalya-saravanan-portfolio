@@ -107,7 +107,7 @@ const ScrollScene = () => {
 
 const Background3D = () => {
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none">
+    <div className="portfolio-background-3d fixed inset-0 z-0 pointer-events-none">
       <Canvas 
         eventSource={document.body}
         camera={{ position: [0, 0, 8], fov: 45 }}

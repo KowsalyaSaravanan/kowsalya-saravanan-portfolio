@@ -126,7 +126,7 @@ const AIBackground: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 pointer-events-none z-[1]"
+      className="portfolio-ai-background fixed inset-0 pointer-events-none z-[1]"
       style={{ opacity: 0.4 }}
     />
   );
