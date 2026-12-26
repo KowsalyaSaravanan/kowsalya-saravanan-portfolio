@@ -1,0 +1,42 @@
+{
+  "target": "https://01a2b1c3-9f46-7b13-b37c-bafcca8bfaa7.arena.site/",
+  "frameUrl": "https://01a2b1c3-9f46-7b13-b37c-bafcca8bfaa7.arena.site/?embed=true",
+  "title": "Kowsalya Saravanan | AI Product Management & Engineering",
+  "assets": [
+    {
+      "url": "https://01a2b1c3-9f46-7b13-b37c-bafcca8bfaa7.arena.site/?embed=true",
+      "local": "index.html",
+      "contentType": "text/html",
+      "resourceType": "document",
+      "status": 200
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "local": "external/static.cloudflareinsights.com-41ff9a2868753f97.js",
+      "contentType": "text/javascript;charset=UTF-8",
+      "resourceType": "script",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@300;400;500;600;700;800&display=swap",
+      "local": "external/fonts.googleapis.com-f5700e49c1774485.css",
+      "contentType": "text/css; charset=utf-8",
+      "resourceType": "stylesheet",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2",
+      "local": "external/fonts.gstatic.com-3dac51d0c0ab812a.woff2",
+      "contentType": "font/woff2",
+      "resourceType": "font",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2",
+      "local": "external/fonts.gstatic.com-0d985700e8380551.woff2",
+      "contentType": "font/woff2",
+      "resourceType": "font",
+      "status": 200
+    }
+  ]
+}
