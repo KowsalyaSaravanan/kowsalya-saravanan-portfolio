@@ -37,6 +37,55 @@
       "contentType": "font/woff2",
       "resourceType": "font",
       "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjgn7MsNo.woff2",
+      "local": "external/fonts.gstatic.com-ad94e0845b567b3e.woff2",
+      "contentType": "font/woff2",
+      "resourceType": "font",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zsTjmbI.woff2",
+      "local": "external/fonts.gstatic.com-41fe32a095c15375.woff2",
+      "contentType": "font/woff2",
+      "resourceType": "font",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2",
+      "local": "external/fonts.gstatic.com-05103e2a779c2bd1.woff2",
+      "contentType": "font/woff2",
+      "resourceType": "font",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2",
+      "local": "external/fonts.gstatic.com-146f3021cd2f2960.woff2",
+      "contentType": "font/woff2",
+      "resourceType": "font",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459W1hyzbi.woff2",
+      "local": "external/fonts.gstatic.com-d786a4e09dec8c8f.woff2",
+      "contentType": "font/woff2",
+      "resourceType": "font",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WZhyzbi.woff2",
+      "local": "external/fonts.gstatic.com-17446c0dad4ed872.woff2",
+      "contentType": "font/woff2",
+      "resourceType": "font",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2",
+      "local": "external/fonts.gstatic.com-e4fe21c0cb9523a1.woff2",
+      "contentType": "font/woff2",
+      "resourceType": "font",
+      "status": 200
     }
   ]
 }
