@@ -10,6 +10,7 @@ import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import ScrollProgress from './components/ScrollProgress';
+import ThemeToggle from './components/ThemeToggle';
 import { Home, User, Cpu, Briefcase, Mail, FolderGit2 } from 'lucide-react';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 
@@ -32,7 +33,7 @@ const DockIcon = ({ icon: Icon, label, target, scrollToSection, mouseX }: any) =
   });
 
   // Scale icon based on distance - disabled on mobile
-  const widthSync = useTransform(distance, [-150, 0, 150], isMobile ? [42, 42, 42] : [40, 56, 40]);
+  const widthSync = useTransform(distance, [-150, 0, 150], isMobile ? [38, 38, 38] : [40, 56, 40]);
   const width = useTransform(widthSync, (val) => val);
 
   return (
@@ -40,7 +41,7 @@ const DockIcon = ({ icon: Icon, label, target, scrollToSection, mouseX }: any) =
       ref={ref}
       href="#"
       onClick={(e) => scrollToSection(e, target)}
-      style={{ width: isMobile ? 42 : width }}
+      style={{ width: isMobile ? 38 : width }}
       className="aspect-square rounded-lg bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center relative group cursor-pointer hover:bg-white/20 transition-colors flex-shrink-0"
     >
       <Icon size={isMobile ? 17 : 18} className="text-white group-hover:text-primary transition-colors" />
@@ -105,7 +106,7 @@ const App: React.FC = () => {
 
       {/* Holographic Dock Navigation */}
       <div 
-        className="fixed bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-end gap-2 px-2.5 md:px-3 py-2 rounded-xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl max-w-[94vw] overflow-x-auto"
+        className="portfolio-dock fixed bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-end gap-1.5 sm:gap-2 px-2 md:px-3 py-2 rounded-xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl max-w-[94vw]"
         onMouseMove={(e) => mouseX.set(e.pageX)}
         onMouseLeave={() => mouseX.set(Infinity)}
       >
@@ -117,6 +118,7 @@ const App: React.FC = () => {
             scrollToSection={scrollToSection}
           />
         ))}
+        <ThemeToggle mouseX={mouseX} />
       </div>
     </div>
   );

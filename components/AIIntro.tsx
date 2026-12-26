@@ -47,7 +47,7 @@ const AIIntro: React.FC = () => {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5 }}
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-gradient-to-br from-[#0a0e27] via-[#1a1f3a] to-[#0f1729]"
+          className="portfolio-intro fixed inset-0 z-[200] flex items-center justify-center bg-gradient-to-br from-[#0a0e27] via-[#1a1f3a] to-[#0f1729]"
         >
           {/* Animated grid background */}
           <div className="absolute inset-0 opacity-20">
