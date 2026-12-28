@@ -1,0 +1,119 @@
+# Kowsalya Saravanan — Full Portfolio Profile (GEO / AEO Reference)
+
+Last updated: 2026-12-27
+Canonical URL: https://kowsalya-saravanan.vercel.app/
+
+## Identity & Summary
+- Name: Kowsalya Saravanan
+- Headline: AI Product Management + Engineering
+- Location: Chennai, Tamil Nadu, India
+- Experience: 2.5+ years across Generative AI, computer vision, and Python backend development in EdTech and FinTech
+- Career focus: Growing from hands-on AI engineering into forward-deployed AI product management
+- Availability: Open to full-time roles in AI Product Management, GenAI, AI/ML, and Python Backend Engineering
+- Email: kowsi143rc@gmail.com
+- Phone: +91 9025417742
+- LinkedIn: https://www.linkedin.com/in/kowsalya-saravanan-709a45258
+- GitHub: https://github.com/KowsalyaSaravanan
+
+I am an AI engineer with 2.5+ years of experience building AI applications, from requirements and backend development to deployment and evaluation. My work spans EdTech and FinTech, including multi-agent systems, RAG, computer vision, and REST APIs. I am studying Forward Deployed AI Product Management at IITM Pravartak Technologies Foundation to bring engineering rigor into product discovery, prioritization, delivery, and evaluation.
+
+## Approach
+1. **Discovery:** Requirements gathering, stakeholder communication, and product discovery — understanding the problem before choosing a model.
+2. **Prioritization:** MVP prioritization practice — deciding what a first version must prove, and what it should leave out.
+3. **Delivery:** From backend development to deployment — LLM orchestration, RAG, agentic workflows, FastAPI services, and computer vision.
+4. **Evaluation:** AI evaluation, guardrails, human-in-the-loop design, testing, and monitoring so the product stays honest after launch.
+
+## Skills
+### 01. Product & delivery
+Requirements gathering, Stakeholder communication, MVP prioritization practice, AI evaluation, Guardrails, Human-in-the-loop design, Jira, Notion, Confluence.
+
+### 02. Generative AI
+LLMs, RAG, LangGraph, LangChain, OpenAI Agents SDK, Tool calling, FAISS, ChromaDB, Agentic AI.
+
+### 03. Backend & data
+Python, FastAPI, Flask, REST APIs, PostgreSQL, Redis, Neo4j, Pytest, Airflow.
+
+### 04. Computer vision & deployment
+OpenCV, InsightFace, MediaPipe, Docker, AWS, GitHub Actions, ONNX Runtime, Monitoring.
+
+## Projects & Product Case Studies
+
+### 1. Face Verification Playground (Product case study · Working personal demo)
+- Summary: A two-photo verification experience that explains input errors before returning a similarity-based decision.
+- Problem: A face-matching experience should tell users when an image is invalid, rather than silently returning a misleading score.
+- Approach: Built a Streamlit flow with individual face validation, embeddings, an adjustable threshold, and clear feedback. The product case study explores MVP priorities, limitations, and a proposed measurement plan.
+- Evidence & limitations: Public source and interface preview. Product success metrics are proposed; no production accuracy or adoption is claimed.
+- Tech: Product thinking, Computer Vision, Python, Streamlit.
+- Case study: https://github.com/KowsalyaSaravanan/KowsalyaSaravanan/blob/main/case-studies/face-verification-product-case-study.md
+- Source code: https://github.com/KowsalyaSaravanan/face-verification-playground
+
+### 2. AI Knowledge Assistant (Product case study · Independent discovery concept)
+- Summary: A product discovery exercise for a document-grounded assistant that could help education teams answer repeated questions.
+- Problem: Manual document lookup can be slow. A fluent model response is not useful if the answer is unsupported or outdated.
+- Approach: Proposed a scope for source-grounded answers, access boundaries, uncertainty handling, and feedback. Defined discovery questions and an offline evaluation plan.
+- Evidence & limitations: Published independent product concept. Interviews, prototypes, and outcomes are not claimed.
+- Tech: Discovery, MVP, RAG, Evaluation.
+- Case study: https://github.com/KowsalyaSaravanan/KowsalyaSaravanan/blob/main/case-studies/education-ai-assistant-product-discovery.md
+
+### 3. Adaptive Learning Workflow (Engineering · EdTech · Professional experience, anonymized)
+- Summary: An AI-assisted study workflow with review, recap, quizzes, and human escalation.
+- Problem: Learners need a next step suited to how they are progressing, not a one-size-fits-all path.
+- Approach: Designed agent logic, retry limits, and escalation rules. Worked with Airflow, Redis, and LLM integrations.
+- Evidence & limitations: Described in résumé. No private code, customer names, or measured outcomes published.
+- Tech: Agentic AI, Airflow, Redis, Guardrails.
+
+### 4. Multi-Agent Platform (Engineering · EdTech · Professional experience, anonymized)
+- Summary: AI agents that support natural-language questions and API-driven workflows.
+- Problem: Users need a practical way to retrieve information and access structured data.
+- Approach: Worked on multi-agent workflows, retrieval, tool calling, API integration, and evaluation using Python and LangGraph.
+- Evidence & limitations: Professional work summary only; no proprietary material or client data is shown.
+- Tech: GenAI, LangGraph, RAG, FastAPI.
+
+### 5. AI Exam Proctoring (Engineering · EdTech · Professional experience, anonymized)
+- Summary: Computer vision monitoring and violation reporting for online assessments.
+- Problem: Assessment reviewers need a usable summary instead of continuous raw video detections.
+- Approach: Worked on face and gaze monitoring, grouped detection events, and reporting workflows using Python and computer vision.
+- Evidence & limitations: Professional work summary only; model performance is not claimed.
+- Tech: OpenCV, MediaPipe, AI Evaluation, Python.
+
+### 6. Identity Verification & Speech Processing (Engineering · FinTech · Professional experience, anonymized)
+- Summary: Backend services for identity validation and multilingual speech.
+- Problem: Verification and speech workflows need dependable processing and careful handling of sensitive data.
+- Approach: Worked on face matching, liveness, lip-sync, and offline speech services with Python and FastAPI.
+- Evidence & limitations: Professional work summary; no private code, customer names, or measured outcomes are published.
+- Tech: Python, FastAPI, InsightFace, Docker, AWS.
+
+## Work History
+- **AI Engineer — Karka Kasadara EduLabs** (Jul 2026 – Present · Chennai, India)
+  - Develop multi-agent workflows for natural-language questions and structured data retrieval.
+  - Build dashboards and evaluation workflows; work on AI proctoring and violation reporting.
+- **Software Engineer (AI & ML) — Anur Cloud Technology** (Feb 2026 – Jun 2026 · Chennai, India)
+  - Worked on face matching, liveness, deepfake, and lip-sync checks, from requirements to deployment.
+  - Built FastAPI services and worked with Docker, AWS, and self-hosted speech processing.
+- **AI/ML Engineer — Data Spark AI Solution** (Jun 2024 – Feb 2026, internship followed by employment · Chennai, India)
+  - Designed adaptive learning logic, retry limits, and human escalation rules.
+  - Worked on recommendation, proctoring, speech, and evaluation workflows; added logging, monitoring, and tests.
+
+## Education & Certifications
+- **Executive Program in Forward Deployed AI Product Management** — IITM Pravartak Technologies Foundation (2026 – Present · In progress)
+- **B.Sc. Computer Science** — Asan Memorial Arts & Science College, Chennai (2020 – 2023)
+- **Data Science Certification** — Quality Thought Institute (Mar 2024 · Completed)
+
+## Frequently Asked Questions (FAQ)
+**Q: Who is Kowsalya Saravanan?**
+A: Kowsalya Saravanan is an AI Engineer based in Chennai, India with 2.5+ years of experience in Generative AI, RAG, computer vision, and Python backend development, currently pursuing Forward Deployed AI Product Management at IITM Pravartak Technologies Foundation.
+
+**Q: What roles is Kowsalya Saravanan open to?**
+A: She is open to full-time opportunities in AI Product Management, Generative AI (GenAI), AI/ML Engineering, and Python Backend Engineering.
+
+**Q: What technical stack does Kowsalya specialize in?**
+A: Her stack includes Python, FastAPI, Flask, LangGraph, LangChain, OpenAI Agents SDK, RAG, FAISS, ChromaDB, PostgreSQL, Redis, Neo4j, Airflow, OpenCV, InsightFace, MediaPipe, ONNX Runtime, Docker, AWS, and GitHub Actions.
+
+**Q: What public AI product case studies has Kowsalya published?**
+A: She has published two independent product case studies on GitHub: Face Verification Playground (a working Streamlit demo with input validation and a product case study) and AI Knowledge Assistant (a product discovery concept for a document-grounded education assistant).
+
+**Q: Where is Kowsalya Saravanan currently working and studying?**
+A: She works as an AI Engineer at Karka Kasadara EduLabs in Chennai (since Jul 2026) and is completing the Executive Program in Forward Deployed AI Product Management at IITM Pravartak Technologies Foundation.
+
+**Q: How can recruiters or teams contact Kowsalya Saravanan?**
+A: You can email kowsi143rc@gmail.com, call +91 9025417742, or connect via LinkedIn (https://www.linkedin.com/in/kowsalya-saravanan-709a45258) and GitHub (https://github.com/KowsalyaSaravanan).

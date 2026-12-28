@@ -1,0 +1,21 @@
+STATUS 200 URL https://kowsalya-saravanan.vercel.app/ TITLE Kowsalya Saravanan | AI Product Management & AI Engineer in Chennai
+HEADINGS [
+  'AI Product Management + Engineering ',
+  'Building AI products that solve real problems ',
+  'From the first question to the final evaluation. ',
+  'Product & technical skills. ',
+  'Projects & Product Case Studies ',
+  "Where I've built ",
+  'Quick answers ',
+  "Let's build something intelligent. "
+]
+SECTIONS [
+  'home',
+  'about',
+  'approach',
+  'skills',
+  'projects',
+  'experience',
+  'faq',
+  'contact'
+]
