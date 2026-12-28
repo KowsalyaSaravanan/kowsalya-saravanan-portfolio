@@ -1,0 +1,157 @@
+name: Capture live portfolio
+
+on:
+  push:
+    branches:
+      - arena/ccf095c4-kowsalya-saravanan-portfolio
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser tooling
+        run: |
+          mkdir -p "$RUNNER_TEMP/live-capture"
+          cd "$RUNNER_TEMP/live-capture"
+          npm init -y >/dev/null
+          npm install playwright@1.56.1
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          elif command -v chromium >/dev/null; then
+            echo "CHROME_BIN=$(command -v chromium)" >> "$GITHUB_ENV"
+          else
+            ./node_modules/.bin/playwright install chromium
+          fi
+      - name: Capture public production site
+        env:
+          LIVE_URL: https://kowsalya-saravanan.vercel.app/
+        run: |
+          set -o pipefail
+          mkdir -p capture-live
+          node <<'NODE' 2>&1 | tee capture-live/diagnostics.txt
+          const { chromium } = require(process.env.RUNNER_TEMP + '/live-capture/node_modules/playwright');
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const crypto = require('node:crypto');
+          const target = process.env.LIVE_URL;
+          const origin = new URL(target).origin;
+          const output = path.resolve('capture-live');
+          const responses = [];
+          const assets = [];
+          const assetMap = new Map();
+          const known = ['/404.html','/apple-touch-icon.png','/favicon-96.png','/favicon.ico','/icon-192.png','/icon-512.png','/og-image.jpg','/robots.txt','/site.webmanifest','/sitemap.xml','/llms.txt','/llms-full.txt','/ee1627ba4f4dde055b3b246d1faa9fc2.txt','/fonts/instrument-serif-italic-latin.woff2','/fonts/instrument-serif-latin.woff2','/fonts/montserrat-latin.woff2','/images/approach-portrait.webp','/images/hero-bw-sm.webp','/images/hero-bw.webp','/images/hero-color-sm.webp','/images/hero-color.webp'];
+          const safePath = value => value.replace(/\\/g,'/').replace(/^\/+/, '').split('/').filter(part => part && part !== '..' && part !== '.').join('/');
+          const save = (name, data) => { const file = path.join(output, safePath(name)); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, data); };
+          const extension = (url, type) => { const ext = path.extname(new URL(url).pathname); if (ext && ext.length <= 8) return ext; if (type.includes('javascript')) return '.js'; if (type.includes('css')) return '.css'; if (type.includes('woff2')) return '.woff2'; if (type.includes('svg')) return '.svg'; if (type.includes('png')) return '.png'; if (type.includes('jpeg')) return '.jpg'; if (type.includes('webp')) return '.webp'; if (type.includes('json')) return '.json'; return '.bin'; };
+          (async () => {
+            const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_BIN || undefined, args: ['--no-sandbox','--disable-dev-shm-usage'] });
+            const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true });
+            const page = await context.newPage();
+            page.on('response', response => responses.push(response));
+            page.on('pageerror', error => console.log('PAGE ERROR', error.message));
+            page.on('requestfailed', request => console.log('REQUEST FAILED', request.url(), request.failure()));
+            const response = await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 60000 });
+            console.log('STATUS', response?.status(), 'URL', page.url(), 'TITLE', await page.title());
+            await page.locator('#home h1').waitFor({ timeout: 30000 });
+            await page.waitForTimeout(4500);
+            await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { window.scrollTo(0,y); await new Promise(resolve => setTimeout(resolve, 140)); } window.scrollTo(0,0); });
+            await page.waitForTimeout(1800);
+            save('rendered.html', await page.evaluate(() => '<!DOCTYPE html>\n' + document.documentElement.outerHTML));
+            await page.screenshot({ path: path.join(output,'desktop.png'), animations:'disabled' });
+            console.log('HEADINGS', await page.locator('h1,h2').allTextContents());
+            console.log('SECTIONS', await page.locator('main section').evaluateAll(items => items.map(item => item.id)));
+            for (const response of responses) {
+              const url = response.url();
+              if (!url.startsWith('http')) continue;
+              const request = response.request();
+              const type = request.resourceType();
+              if (!['document','script','stylesheet','font','image','manifest','other'].includes(type)) continue;
+              let body; try { body = await response.body(); } catch { continue; }
+              const parsed = new URL(url);
+              const contentType = response.headers()['content-type'] || '';
+              let local;
+              if (type === 'document' && parsed.origin === origin) local = 'index.html';
+              else if (parsed.origin === origin) { local = safePath(parsed.pathname); if (!local || local.endsWith('/')) continue; }
+              else { const hash = crypto.createHash('sha256').update(url).digest('hex').slice(0,16); local = `external/${parsed.hostname.replace(/[^a-z0-9.-]/gi,'_')}-${hash}${extension(url,contentType)}`; }
+              if (local.startsWith('_vercel/')) continue;
+              if (local === 'index.html' && contentType.includes('text/html') && !body.toString().includes('<html')) continue;
+              save(local,body);
+              assetMap.set(url,{ local:'/'+local,contentType,type });
+              assets.push({ url,local,contentType,type,status:response.status() });
+            }
+            for (const pathname of known) {
+              const url = origin + pathname;
+              if (assetMap.has(url)) continue;
+              const response = await context.request.get(url);
+              if (!response.ok()) { console.log('KNOWN ASSET FAILED',pathname,response.status()); continue; }
+              const contentType = response.headers()['content-type'] || '';
+              const local = safePath(pathname);
+              save(local,await response.body());
+              assetMap.set(url,{local:'/'+local,contentType,type:'known'});
+              assets.push({url,local,contentType,type:'known',status:response.status()});
+            }
+            for (const asset of assets) {
+              if (!asset.contentType.includes('text/css')) continue;
+              const file = path.join(output,asset.local);
+              let css = fs.readFileSync(file,'utf8');
+              for (const match of [...css.matchAll(/url\((['"]?)([^)'"\s]+)\1\)/g)]) {
+                const value = match[2];
+                if (value.startsWith('data:') || value.startsWith('#')) continue;
+                let url; try { url = new URL(value,asset.url).href; } catch { continue; }
+                if (assetMap.has(url)) continue;
+                if (new URL(url).origin !== origin) continue;
+                const response = await context.request.get(url);
+                if (!response.ok()) continue;
+                const type = response.headers()['content-type'] || '';
+                const local = safePath(new URL(url).pathname);
+                if (!local) continue;
+                save(local,await response.body());
+                assetMap.set(url,{local:'/'+local,contentType:type,type:'font'});
+                assets.push({url,local,contentType:type,type:'font',status:response.status()});
+              }
+            }
+            for (const asset of assets) {
+              if (!asset.contentType.includes('text/css')) continue;
+              const file = path.join(output,asset.local);
+              let css = fs.readFileSync(file,'utf8');
+              for (const [url,entry] of assetMap) if (new URL(url).origin !== origin) css = css.split(url).join(entry.local);
+              fs.writeFileSync(file,css);
+            }
+            if (fs.existsSync(path.join(output,'index.html'))) {
+              let index = fs.readFileSync(path.join(output,'index.html'),'utf8');
+              for (const [url,entry] of assetMap) if (new URL(url).origin !== origin) index = index.split(url).join(entry.local);
+              fs.writeFileSync(path.join(output,'index.html'),index);
+            }
+            const mobile = await context.newPage();
+            await mobile.setViewportSize({width:390,height:844});
+            await mobile.goto(target,{waitUntil:'domcontentloaded',timeout:60000});
+            await mobile.locator('#home h1').waitFor({timeout:30000});
+            await mobile.waitForTimeout(4000);
+            await mobile.screenshot({path:path.join(output,'mobile.png'),animations:'disabled'});
+            save('metadata.json',JSON.stringify({target,title:await page.title(),assets},null,2));
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-site
+          path: capture-live/
+          retention-days: 1
+      - name: Transfer capture through Git
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f capture-live
+          git diff --cached --quiet || git commit -m 'Transfer live site capture [skip ci]'
+          git push origin HEAD:arena/ccf095c4-kowsalya-saravanan-portfolio
