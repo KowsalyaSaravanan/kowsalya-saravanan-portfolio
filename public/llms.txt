@@ -1,0 +1,26 @@
+# Kowsalya Saravanan
+
+> AI Engineer in Chennai, India with 2.5+ years of experience building GenAI, RAG, computer vision, and Python backend applications across EdTech and FinTech, currently pursuing the Executive Program in Forward Deployed AI Product Management at IITM Pravartak Technologies Foundation.
+
+- Canonical URL: https://kowsalya-saravanan.vercel.app/
+- Location: Chennai, Tamil Nadu, India
+- Availability: Open to full-time roles in AI Product Management, GenAI, AI/ML, and Python Backend Engineering
+- Current Role: AI Engineer at Karka Kasadara EduLabs (Jul 2026 – Present)
+- Email: kowsi143rc@gmail.com
+- Phone: +91 9025417742
+- LinkedIn: https://www.linkedin.com/in/kowsalya-saravanan-709a45258
+- GitHub: https://github.com/KowsalyaSaravanan
+
+## Core Areas
+- **Product & delivery:** Requirements gathering, stakeholder communication, MVP prioritization practice, AI evaluation, guardrails, human-in-the-loop design, Jira, Notion, Confluence
+- **Generative AI:** LLMs, RAG, LangGraph, LangChain, OpenAI Agents SDK, tool calling, FAISS, ChromaDB, agentic AI
+- **Backend & data:** Python, FastAPI, Flask, REST APIs, PostgreSQL, Redis, Neo4j, Pytest, Airflow
+- **Computer vision & deployment:** OpenCV, InsightFace, MediaPipe, Docker, AWS, GitHub Actions, ONNX Runtime, monitoring
+
+## Public Case Studies & Source Code
+- [Face Verification Playground (Demo & Code)](https://github.com/KowsalyaSaravanan/face-verification-playground): Two-photo Streamlit verification experience that explains input errors before returning a similarity-based decision.
+- [Face Verification Product Case Study](https://github.com/KowsalyaSaravanan/KowsalyaSaravanan/blob/main/case-studies/face-verification-product-case-study.md): MVP priorities, limitations, and proposed measurement plan.
+- [AI Knowledge Assistant Product Discovery](https://github.com/KowsalyaSaravanan/KowsalyaSaravanan/blob/main/case-studies/education-ai-assistant-product-discovery.md): Independent product discovery concept for a document-grounded education assistant with uncertainty handling and offline evaluation plan.
+
+## Full Profile for AI Systems
+- [llms-full.txt](https://kowsalya-saravanan.vercel.app/llms-full.txt): Complete structured biography, all 6 projects (with honest evidence & limits), work history, education, and frequently asked questions.
