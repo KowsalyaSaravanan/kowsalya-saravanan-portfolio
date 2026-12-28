@@ -141,6 +141,78 @@ jobs:
             await browser.close();
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
+      - name: Attempt to recover original deployment source
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const deployment = 'dpl_HTptqdJx6fEphHngqFUEzhuyXWWg';
+          const team = 'team_PEXvDfAgwHsAsEctJCjHakww';
+          const files = {
+            'index.html':'de35227c3a6d21d83c4657e39b6a874c403fc7e6',
+            'package.json':'2f3275ed19bedf87b94672ee0674461d281c09dc',
+            'postcss.config.js':'50423d11f317aef9d5fcfb2563b2a501b344dcd5',
+            'tailwind.config.js':'26e783db439dec6a52919da8dc3ad13c76dfb09a',
+            'vercel.json':'52cf428629986e8de85c637b980ed7b7f5acf900',
+            'vite.config.js':'553ccc276294092406b09752eb00593e74800c06',
+            'src/App.jsx':'1577839f92afc1758751a4d9a71216722abc544e',
+            'src/components/About.jsx':'51f891e3b5f1c2185f2c4d063ddf90a39280d54f',
+            'src/components/AmbientBackdrop.jsx':'3c2537df8beba435209b699027eeefd03b946811',
+            'src/components/Approach.jsx':'555ccf4848f3387d808a8bf33b8c8a12b408a48b',
+            'src/components/Contact.jsx':'4ba9cd45d497e4d22b288d4c0db1b53ff2be2cac',
+            'src/components/Experience.jsx':'1c3fab37b69f66a06cf1efa1ed8068e78ee55fb8',
+            'src/components/FAQ.jsx':'b1787934c2cd23694d884a2933060868decd026c',
+            'src/components/Footer.jsx':'23e3b07e0093ffcf4b9045823da3903bb55618f0',
+            'src/components/Hero.jsx':'86381323bd9524eab0750e6aa29634eb1e3fdf15',
+            'src/components/IntroLoader.jsx':'9556eda6b13abe6eac9d15137997172dbc299c07',
+            'src/components/Marquee.jsx':'59b38ba9e769bde570ee87a4b0ffcdf54c85720f',
+            'src/components/Navbar.jsx':'a965eecbdfe5c38bea483d64d30a97eee0095212',
+            'src/components/ProjectVisuals.jsx':'5d67a53c8369eaefd93b30ee95961acca11f23c1',
+            'src/components/Projects.jsx':'0133e24b50875f578c5fefc345c9b5fb4717de38',
+            'src/components/Skills.jsx':'fc4d78fa3193c181c82234dbd2a4c455fcbf3f35',
+            'src/components/ui.jsx':'59010efb4d59a74f0ed51b2954304f60b292d81f',
+            'src/data/portfolio.js':'77b434a8c88f1c594a0efee8623b2bc94bc1943e',
+            'src/index.css':'bcca8371935b80c2baa0c9df076407c1adbf52b1',
+            'src/main.jsx':'a89695e53a051abdaed64722ee64b577f7ba2c5b',
+          };
+          const token = process.env.VERCEL_TOKEN || process.env.VERCEL_API_TOKEN;
+          console.log('Vercel source token available:',Boolean(token));
+          const valid = (name,text) => {
+            if (text.length < 20) return false;
+            if (name.endsWith('.json')) { try { const data = JSON.parse(text); return typeof data === 'object' && (name !== 'package.json' || Boolean(data.scripts)); } catch { return false; } }
+            if (name.endsWith('.html')) return /^\s*(?:<!doctype|<html)/i.test(text);
+            return !/^\s*(?:<!doctype|<html|\{"error"|\{"message")/i.test(text);
+          };
+          (async()=>{
+            let available = false;
+            for (const [name,uid] of Object.entries(files)) {
+              let saved = false;
+              for (const url of [
+                `https://api.vercel.com/v7/deployments/${deployment}/files/${uid}?teamId=${team}`,
+                `https://api.vercel.com/v6/deployments/${deployment}/files/${uid}?teamId=${team}`,
+                `https://kowsalya-saravanan.vercel.app/${name}`,
+              ]) {
+                try {
+                  const headers = token && url.includes('api.vercel.com') ? {Authorization:`Bearer ${token}`} : {};
+                  const response = await fetch(url,{headers,signal:AbortSignal.timeout(12000)});
+                  const text = await response.text();
+                  if (response.ok && valid(name,text)) {
+                    const target = path.join('capture-live/source',name);
+                    fs.mkdirSync(path.dirname(target),{recursive:true}); fs.writeFileSync(target,text);
+                    console.log('SOURCE',name,response.status,text.length); saved = true; available = true; break;
+                  }
+                  if (name === 'package.json') console.log('SOURCE PROBE',new URL(url).host,new URL(url).pathname,response.status,text.slice(0,120).replace(/\s+/g,' '));
+                } catch (error) { if (name === 'package.json') console.log('SOURCE ERROR',new URL(url).host,error.message); }
+              }
+              if (!saved) console.log('SOURCE UNAVAILABLE',name);
+              if (name === 'package.json' && !saved) break;
+            }
+            if (!available) console.log('Original source not accessible; preserving the compiled live assets.');
+          })().catch(error=>{console.log('SOURCE ERROR',error.message);});
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
