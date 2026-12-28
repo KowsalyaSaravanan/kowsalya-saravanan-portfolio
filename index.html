@@ -1,45 +1,410 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Kowsalya Saravanan | AI Product Management &amp; Engineering</title>
+
+    <!-- Primary SEO -->
+    <title>Kowsalya Saravanan | AI Product Management &amp; AI Engineer in Chennai</title>
     <meta
       name="description"
-      content="Kowsalya Saravanan, Chennai AI engineer with 2.5+ years of experience in GenAI, AI/ML, Python backend and computer vision; pursuing Forward Deployed AI Product Management."
+      content="Kowsalya Saravanan is an AI Engineer in Chennai, India with 2.5+ years across GenAI, RAG, LangGraph, computer vision, and Python backend (FastAPI). Pursuing Forward Deployed AI Product Management at IITM Pravartak."
     />
-    <meta name="theme-color" content="#050505" />
-    <meta name="color-scheme" content="dark" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Kowsalya Saravanan | AI Product Management & Engineering" />
+    <meta name="author" content="Kowsalya Saravanan" />
     <meta
-      property="og:description"
-      content="AI engineer in Chennai — GenAI, RAG, computer vision and Python backend. Growing into forward-deployed AI product management."
+      name="keywords"
+      content="Kowsalya Saravanan, AI Engineer Chennai, AI Product Management, Forward Deployed AI Product Management, IITM Pravartak, GenAI Engineer India, RAG, LangGraph, Computer Vision, OpenCV, InsightFace, MediaPipe, FastAPI, Python Backend Engineer, EdTech AI, FinTech AI"
     />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://kowsalya-saravanan.vercel.app/" />
+    <link rel="alternate" type="text/plain" title="LLMs summary" href="https://kowsalya-saravanan.vercel.app/llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLMs full profile" href="https://kowsalya-saravanan.vercel.app/llms-full.txt" />
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="yDYgbPIlcfxHZuv4irMDKBfQUs1RlPZi_CW5RjHSywc" />
+
+    <!-- Geographic Metadata -->
+    <meta name="geo.region" content="IN-TN" />
+    <meta name="geo.placename" content="Chennai" />
+    <meta name="geo.position" content="13.0827;80.2707" />
+    <meta name="ICBM" content="13.0827, 80.2707" />
+
+    <!-- Theme & App Metadata -->
+    <meta name="theme-color" content="#050506" id="meta-theme-color" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050505'/%3E%3Crect x='1' y='1' width='62' height='62' rx='15' fill='none' stroke='%23ffffff' stroke-opacity='.25'/%3E%3Cpath d='M22 17v30M42 17L24 33l18 14' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308080a'/%3E%3Crect x='1' y='1' width='62' height='62' rx='15' fill='none' stroke='%23ffffff' stroke-opacity='.25'/%3E%3Cpath d='M22 17v30M42 17L24 33l18 14' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
-    <link href="/external/fonts.googleapis.com-f5700e49c1774485.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Kowsalya Saravanan" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://kowsalya-saravanan.vercel.app/" />
+    <meta
+      property="og:title"
+      content="Kowsalya Saravanan | AI Product Management &amp; Engineering"
+    />
+    <meta
+      property="og:description"
+      content="AI engineer in Chennai with 2.5+ years across GenAI, RAG, computer vision, and Python backend. Growing into forward-deployed AI product management."
+    />
+    <meta property="og:image" content="https://kowsalya-saravanan.vercel.app/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://kowsalya-saravanan.vercel.app/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Kowsalya Saravanan — AI Product Management and Engineering portfolio"
+    />
+    <meta property="profile:first_name" content="Kowsalya" />
+    <meta property="profile:last_name" content="Saravanan" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Kowsalya Saravanan | AI Product Management &amp; Engineering"
+    />
+    <meta
+      name="twitter:description"
+      content="AI engineer in Chennai — GenAI, RAG, computer vision and Python backend. Growing into forward-deployed AI product management."
+    />
+    <meta name="twitter:image" content="https://kowsalya-saravanan.vercel.app/og-image.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Kowsalya Saravanan — AI Product Management and Engineering portfolio"
+    />
+
+    <!-- Preload critical self-hosted latin subset fonts (79 KB total) -->
+    <link
+      rel="preload"
+      href="/fonts/montserrat-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/instrument-serif-italic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Responsive preload of hero portrait matching default dark theme -->
+    <link
+      rel="preload"
+      href="/images/hero-bw-sm.webp"
+      as="image"
+      type="image/webp"
+      media="(max-width: 639px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      href="/images/hero-bw.webp"
+      as="image"
+      type="image/webp"
+      media="(min-width: 640px)"
+      fetchpriority="high"
+    />
+
+    <!-- Zero-flicker theme initialization: defaults to dark (black) first -->
+    <script>
+      (function () {
+        try {
+          localStorage.removeItem('ks-theme');
+          var saved = localStorage.getItem('ks-theme-v2');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f6f2' : '#050506');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <!-- Structured Data Graph for SEO, AEO & GEO -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Kowsalya Saravanan",
-        "jobTitle": "AI Engineer",
-        "email": "mailto:kowsi143rc@gmail.com",
-        "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" },
-        "sameAs": [
-          "https://www.linkedin.com/in/kowsalya-saravanan-709a45258",
-          "https://github.com/KowsalyaSaravanan"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://kowsalya-saravanan.vercel.app/#website",
+            "url": "https://kowsalya-saravanan.vercel.app/",
+            "name": "Kowsalya Saravanan",
+            "description": "Portfolio of Kowsalya Saravanan — AI Product Management, Generative AI, RAG, Computer Vision, and Python Backend Engineering.",
+            "inLanguage": "en-IN",
+            "publisher": { "@id": "https://kowsalya-saravanan.vercel.app/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://kowsalya-saravanan.vercel.app/#profilepage",
+            "url": "https://kowsalya-saravanan.vercel.app/",
+            "name": "Kowsalya Saravanan | AI Product Management & Engineering",
+            "dateModified": "2026-12-27",
+            "isPartOf": { "@id": "https://kowsalya-saravanan.vercel.app/#website" },
+            "mainEntity": { "@id": "https://kowsalya-saravanan.vercel.app/#person" },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://kowsalya-saravanan.vercel.app/og-image.jpg",
+              "width": 1200,
+              "height": 630
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://kowsalya-saravanan.vercel.app/#person",
+            "name": "Kowsalya Saravanan",
+            "givenName": "Kowsalya",
+            "familyName": "Saravanan",
+            "jobTitle": "AI Engineer",
+            "description": "AI engineer in Chennai, India with 2.5+ years of experience building GenAI, RAG, computer vision, and Python backend applications across EdTech and FinTech. Pursuing Forward Deployed AI Product Management at IITM Pravartak Technologies Foundation.",
+            "url": "https://kowsalya-saravanan.vercel.app/",
+            "image": "https://kowsalya-saravanan.vercel.app/images/hero-color.webp",
+            "email": "mailto:kowsi143rc@gmail.com",
+            "telephone": "+91-9025417742",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Chennai",
+              "addressRegion": "Tamil Nadu",
+              "addressCountry": "IN"
+            },
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Chennai, Tamil Nadu, India"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Karka Kasadara EduLabs"
+            },
+            "alumniOf": [
+              {
+                "@type": "EducationalOrganization",
+                "name": "IITM Pravartak Technologies Foundation"
+              },
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Asan Memorial Arts & Science College, Chennai"
+              },
+              {
+                "@type": "EducationalOrganization",
+                "name": "Quality Thought Institute"
+              }
+            ],
+            "knowsAbout": [
+              "AI Product Management",
+              "Forward Deployed AI Product Management",
+              "Generative AI",
+              "Large Language Models (LLMs)",
+              "Retrieval-Augmented Generation (RAG)",
+              "LangGraph",
+              "LangChain",
+              "OpenAI Agents SDK",
+              "Agentic AI",
+              "AI Evaluation",
+              "Guardrails",
+              "Human-in-the-loop design",
+              "Python",
+              "FastAPI",
+              "Flask",
+              "REST APIs",
+              "PostgreSQL",
+              "Redis",
+              "Neo4j",
+              "Airflow",
+              "Computer Vision",
+              "OpenCV",
+              "InsightFace",
+              "MediaPipe",
+              "ONNX Runtime",
+              "Docker",
+              "AWS"
+            ],
+            "sameAs": [
+              "https://www.linkedin.com/in/kowsalya-saravanan-709a45258",
+              "https://github.com/KowsalyaSaravanan"
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://kowsalya-saravanan.vercel.app/#projects",
+            "name": "Projects & Product Case Studies by Kowsalya Saravanan",
+            "numberOfItems": 6,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Face Verification Playground",
+                  "description": "A two-photo verification experience that explains input errors before returning a similarity-based decision.",
+                  "programmingLanguage": "Python",
+                  "codeRepository": "https://github.com/KowsalyaSaravanan/face-verification-playground",
+                  "url": "https://github.com/KowsalyaSaravanan/KowsalyaSaravanan/blob/main/case-studies/face-verification-product-case-study.md",
+                  "author": { "@id": "https://kowsalya-saravanan.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "AI Knowledge Assistant",
+                  "description": "A product discovery exercise for a document-grounded assistant that helps education teams answer repeated questions with uncertainty handling and offline evaluation.",
+                  "url": "https://github.com/KowsalyaSaravanan/KowsalyaSaravanan/blob/main/case-studies/education-ai-assistant-product-discovery.md",
+                  "author": { "@id": "https://kowsalya-saravanan.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "Adaptive Learning Workflow",
+                  "description": "An AI-assisted EdTech study workflow with review, recap, quizzes, retry limits, and human escalation built with Airflow, Redis, and LLM integrations.",
+                  "author": { "@id": "https://kowsalya-saravanan.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "Multi-Agent Platform",
+                  "description": "EdTech AI agents supporting natural-language questions and API-driven workflows using Python, LangGraph, RAG, and FastAPI.",
+                  "author": { "@id": "https://kowsalya-saravanan.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "AI Exam Proctoring",
+                  "description": "Computer vision monitoring and grouped violation reporting for online assessments using OpenCV, MediaPipe, and Python.",
+                  "author": { "@id": "https://kowsalya-saravanan.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "Identity Verification & Speech Processing",
+                  "description": "FinTech backend services for face matching, liveness, lip-sync, and offline multilingual speech using Python, FastAPI, InsightFace, Docker, and AWS.",
+                  "author": { "@id": "https://kowsalya-saravanan.vercel.app/#person" }
+                }
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://kowsalya-saravanan.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Who is Kowsalya Saravanan?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Kowsalya Saravanan is an AI Engineer based in Chennai, India with 2.5+ years of experience building Generative AI, RAG, computer vision, and Python backend applications across EdTech and FinTech. She is currently pursuing the Executive Program in Forward Deployed AI Product Management at IITM Pravartak Technologies Foundation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What roles is Kowsalya Saravanan open to?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "She is open to full-time opportunities in AI Product Management, Generative AI (GenAI), AI/ML Engineering, and Python Backend Engineering."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What technologies and AI frameworks does Kowsalya work with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Her technical stack spans Python, FastAPI, Flask, LangGraph, LangChain, OpenAI Agents SDK, RAG, FAISS, ChromaDB, PostgreSQL, Redis, Neo4j, Airflow, OpenCV, InsightFace, MediaPipe, ONNX Runtime, Docker, AWS, and GitHub Actions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What public AI product case studies has Kowsalya published?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "She has published two independent case studies on GitHub: Face Verification Playground (a working Streamlit demo focused on explaining input errors before scoring) and AI Knowledge Assistant (a product discovery concept for a document-grounded education assistant)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is Kowsalya currently working and studying?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "She works as an AI Engineer at Karka Kasadara EduLabs in Chennai (since July 2026) and is completing the Executive Program in Forward Deployed AI Product Management at IITM Pravartak Technologies Foundation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I contact Kowsalya Saravanan?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can email kowsi143rc@gmail.com, call +91 9025417742, or connect via LinkedIn and GitHub linked on this portfolio."
+                }
+              }
+            ]
+          }
         ]
       }
     </script>
-    <script type="module" src="/arena.js" crossorigin></script>
-    <link rel="stylesheet" href="/arena.css" />
+    <script type="module" crossorigin src="/assets/index-bfSQCZuq.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-CkHeIL06.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-C7wye4-N.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cur3Mqvr.css">
+    <link rel="stylesheet" href="/mobile.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static semantic fallback for search engines & AI answer engines before JS hydration -->
+      <main style="max-width:860px;margin:0 auto;padding:48px 20px;font-family:-apple-system,Segoe UI,sans-serif;line-height:1.65;color:#f8f8fa;background:#050506;">
+        <h1>Kowsalya Saravanan — AI Product Management &amp; Engineering</h1>
+        <p>AI engineer in Chennai, India with 2.5+ years of experience building GenAI, RAG, computer vision, and Python backend applications across EdTech and FinTech. Pursuing Forward Deployed AI Product Management at IITM Pravartak Technologies Foundation.</p>
+        <h2>Skills</h2>
+        <p><strong>Product &amp; delivery:</strong> Requirements gathering, stakeholder communication, MVP prioritization practice, AI evaluation, guardrails, human-in-the-loop design, Jira, Notion, Confluence.</p>
+        <p><strong>Generative AI:</strong> LLMs, RAG, LangGraph, LangChain, OpenAI Agents SDK, tool calling, FAISS, ChromaDB, agentic AI.</p>
+        <p><strong>Backend &amp; data:</strong> Python, FastAPI, Flask, REST APIs, PostgreSQL, Redis, Neo4j, Pytest, Airflow.</p>
+        <p><strong>Computer vision &amp; deployment:</strong> OpenCV, InsightFace, MediaPipe, Docker, AWS, GitHub Actions, ONNX Runtime, monitoring.</p>
+        <h2>Projects &amp; Product Case Studies</h2>
+        <ul>
+          <li><a href="https://github.com/KowsalyaSaravanan/face-verification-playground" style="color:#fff">Face Verification Playground</a> — Two-photo verification demo explaining input errors before returning a similarity-based decision.</li>
+          <li><a href="https://github.com/KowsalyaSaravanan/KowsalyaSaravanan/blob/main/case-studies/education-ai-assistant-product-discovery.md" style="color:#fff">AI Knowledge Assistant</a> — Independent product discovery concept for a document-grounded education assistant.</li>
+          <li>Adaptive Learning Workflow — EdTech AI study workflow with review, recap, quizzes, retry limits, and human escalation.</li>
+          <li>Multi-Agent Platform — LangGraph, RAG, and FastAPI agents supporting natural-language questions and API workflows.</li>
+          <li>AI Exam Proctoring — OpenCV and MediaPipe face/gaze monitoring with grouped violation summaries.</li>
+          <li>Identity Verification &amp; Speech Processing — FinTech FastAPI services for face matching, liveness, lip-sync, and offline speech.</li>
+        </ul>
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:kowsi143rc@gmail.com" style="color:#fff">kowsi143rc@gmail.com</a> | Phone: +91 9025417742 | Location: Chennai, India</p>
+        <p>
+          <a href="https://www.linkedin.com/in/kowsalya-saravanan-709a45258" style="color:#fff">LinkedIn</a> ·
+          <a href="https://github.com/KowsalyaSaravanan" style="color:#fff">GitHub</a>
+        </p>
+      </main>
+    </div>
   </body>
 </html>
