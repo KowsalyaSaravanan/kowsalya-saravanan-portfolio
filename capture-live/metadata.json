@@ -10,13 +10,6 @@
       "status": 200
     },
     {
-      "url": "https://kowsalya-saravanan.vercel.app/images/hero-bw.webp",
-      "local": "images/hero-bw.webp",
-      "contentType": "image/webp",
-      "type": "image",
-      "status": 200
-    },
-    {
       "url": "https://kowsalya-saravanan.vercel.app/assets/index-bfSQCZuq.js",
       "local": "assets/index-bfSQCZuq.js",
       "contentType": "application/javascript; charset=utf-8",
@@ -24,22 +17,15 @@
       "status": 200
     },
     {
+      "url": "https://kowsalya-saravanan.vercel.app/assets/index-Cur3Mqvr.css",
+      "local": "assets/index-Cur3Mqvr.css",
+      "contentType": "text/css; charset=utf-8",
+      "type": "stylesheet",
+      "status": 200
+    },
+    {
       "url": "https://kowsalya-saravanan.vercel.app/fonts/instrument-serif-italic-latin.woff2",
       "local": "fonts/instrument-serif-italic-latin.woff2",
-      "contentType": "font/woff2",
-      "type": "font",
-      "status": 200
-    },
-    {
-      "url": "https://kowsalya-saravanan.vercel.app/assets/react-CkHeIL06.js",
-      "local": "assets/react-CkHeIL06.js",
-      "contentType": "application/javascript; charset=utf-8",
-      "type": "script",
-      "status": 200
-    },
-    {
-      "url": "https://kowsalya-saravanan.vercel.app/fonts/montserrat-latin.woff2",
-      "local": "fonts/montserrat-latin.woff2",
       "contentType": "font/woff2",
       "type": "font",
       "status": 200
@@ -52,10 +38,24 @@
       "status": 200
     },
     {
-      "url": "https://kowsalya-saravanan.vercel.app/assets/index-Cur3Mqvr.css",
-      "local": "assets/index-Cur3Mqvr.css",
-      "contentType": "text/css; charset=utf-8",
-      "type": "stylesheet",
+      "url": "https://kowsalya-saravanan.vercel.app/fonts/montserrat-latin.woff2",
+      "local": "fonts/montserrat-latin.woff2",
+      "contentType": "font/woff2",
+      "type": "font",
+      "status": 200
+    },
+    {
+      "url": "https://kowsalya-saravanan.vercel.app/assets/react-CkHeIL06.js",
+      "local": "assets/react-CkHeIL06.js",
+      "contentType": "application/javascript; charset=utf-8",
+      "type": "script",
+      "status": 200
+    },
+    {
+      "url": "https://kowsalya-saravanan.vercel.app/images/hero-bw.webp",
+      "local": "images/hero-bw.webp",
+      "contentType": "image/webp",
+      "type": "image",
       "status": 200
     },
     {
